@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI Canvas Studio</title><link rel=stylesheet href="studio.css">
+<header><b><svg width="28" height="28" viewBox="0 0 32 32"><path fill="#a7f3da" d="M1 10 16 2 31 10 16 18Z"/><path fill="#58bfa4" d="m1 15 15 8 15-8v5l-15 8L1 20Z"/></svg>AI Canvas</b><span class="slash">/</span><input id=titleInput aria-label="Projeto"><button id=create>Novo</button><button id=openProject>Abrir</button><button id=save>Salvar</button><button id=undo title=Desfazer>↶</button><button id=redo title=Refazer>↷</button><button id=account>Conectar Gemini</button><button id=exportBtn class=primary>Exportar ↗</button></header>
+<main><aside><button id=importBtn>＋ Importar imagem</button><input hidden type=file multiple accept="image/png,image/jpeg,image/webp" id=files>
+<h3>Camadas <span id=count></span></h3><div id=layers></div><h3>Biblioteca</h3><input id=search placeholder="Buscar assets"><div id=library></div></aside>
+<section><nav><button id=move class=active>↖ Mover</button><button id=pan>✥ Navegar</button><button id=cut>✂ Recortar</button><button id=wand>✧ Por cor</button><button id=fit>Ajustar</button><span id=zoom></span></nav>
+<div id=view><div id=paper><canvas id=canvas></canvas><div id=empty>
+<svg viewBox="0 0 240 148" width="208" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#5048bc"/><stop offset=".6" stop-color="#cc94f3"/><stop offset="1" stop-color="#ffce99"/></linearGradient><linearGradient id="hill" x2=".8" y2=".6"><stop stop-color="#3ab998"/><stop offset="1" stop-color="#135068"/></linearGradient></defs>
+<g transform="rotate(-13 120 80)"><rect x="46" y="16" width="135" height="93" rx="9" fill="url(#sky)"/><circle cx="140" cy="50" r="17" fill="#fff2c9"/></g>
+<g transform="rotate(-2 120 90)"><path d="M56 109V85L92 45 124 81 154 60 191 104V115H56" fill="#383367"/><path d="M56 93Q105 72 191 91V115H56" fill="url(#hill)"/></g>
+<g transform="rotate(8 135 92)"><path d="M69 125Q91 81 140 98T204 78V128H69" fill="#163649"/><rect x="69" y="36" width="135" height="92" fill="none" stroke="#a7f3da" stroke-width="1.5"/><path d="M66 33h6v6h-6zM201 33h6v6h-6zM66 125h6v6h-6zM201 125h6v6h-6z" fill="#afffe5"/></g>
+<path d="M40 36q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13M207 9q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10" fill="#acebd6"/></svg>
+<h1>Comece sua composição</h1><p>Arraste uma imagem ou crie com o Gemini.</p>
+<div><button id=pick class=primary>Importar imagem</button> <button id=imagine>✦ Criar com IA</button></div>
+<small>PNG · JPG · WebP</small></div><div id=box><div id=handle></div></div></div></div>
+<footer><span id=status role=status></span><h3>Histórico de versões</h3><div id=versions></div></footer></section>
+<aside><h3>Prancheta <span id=size></span></h3><div id=dims></div><div id=selection><h3>Transformar</h3><div id=props></div></div>
+<h3>✦ Gemini</h3><button id=privacy>Privacidade e proteção da chave</button><small id=provider>Verificando servidor…</small>
+<select id=mode><option value=new>Nova imagem</option><option value=edit>Editar componente</option><option value=segment>Separar objetos</option></select>
+<textarea spellcheck=false autocomplete=off id=promptText rows=4 placeholder="Ex. Uma sala iluminada pelo sol, com um sofá verde e plantas…"></textarea>
+<label id=refLabel><span id=refName>＋ Adicionar referência</span><input hidden type=file id=ref accept="image/png,image/jpeg,image/webp"></label>
+<label id=automatic><input type=checkbox id=autoMap checked> Separar objetos automaticamente<small>Usa uma chamada extra ao Gemini para criar as camadas.</small></label>
+<div id=target hidden></div><button class=primary id=run disabled>✦ Gerar</button><button id=mapExisting hidden>Mapear objetos desta camada</button><div id=progress role=status hidden></div><button hidden id=cancel>Cancelar espera</button></aside></main>
+<dialog id=terms aria-labelledby=termsTitle>
+<form method=dialog><button aria-label="Fechar termo">Fechar</button></form>
+<h3>AI Canvas Studio · Versão 1.0</h3>
+<h2 id=termsTitle>Termo de privacidade e proteção da chave de API</h2>
+<p class=commitment>O AI Canvas Studio não solicita, importa, lê, armazena nem transmite sua chave pessoal de API do Gemini. Ela não é necessária para usar o editor. Não a cole em nenhum campo.</p>
+<h4>1. Edição no dispositivo</h4>
+<p>Você pode editar sem entrar na conta Google. Imagens, referências, textos e versões ficam no armazenamento local do navegador. Salvar, mover, recortar por cor e exportar não enviam o projeto ao Google. Arquivos exportados podem conter imagens e textos do projeto. Escolha onde salvá-los e com quem compartilhá-los.</p>
+<h4>2. Autorização opcional</h4>
+<p>Para usar IA, você autoriza o acesso na página do Google. O servidor local troca um código de uso único por um token OAuth temporário. O escopo <code>cloud-platform</code> permite acesso amplo conforme as suas permissões. O editor usa o token apenas para solicitar operações do Gemini. Ele não consulta a lista nem o valor de chaves de API.</p>
+<h4>3. O que sai do dispositivo</h4>
+<p>Ao gerar, editar ou separar objetos, o servidor envia ao Google por HTTPS o token, o ID do projeto Cloud, os parâmetros, as instruções e as imagens necessárias à operação. Uma referência selecionada também é enviada na geração ou edição. A separação automática envia a imagem gerada para uma segunda análise. Podem incidir custos. O tratamento desses dados pelo Google segue os termos do serviço contratado.</p>
+<h4>4. Duração e desconexão</h4>
+<p>O servidor mantém o token em memória por até 30 minutos de uso autorizado, sem renovação automática. A aba recebe um identificador temporário, sem acesso ao token. Desconectar encerra a sessão local. Ao fechar a aba, a tentativa de encerramento pode falhar e a sessão expirará pelo prazo. A desconexão não cancela solicitações já enviadas, não revoga permissões na conta Google e não apaga seus projetos.</p>
+<h4>5. Limites da proteção</h4>
+<p>Não inclua chaves ou outros segredos nos textos, imagens ou referências. O filtro de texto é preventivo e não reconhece todos os formatos nem segredos visíveis em imagens. Este compromisso se aplica à autenticação desta versão no servidor local. Não cobre extensões, programas externos, sincronização de arquivos ou versões anteriores que enviavam a chave ao Google.</p>
+<p>Se preferir manter todo o conteúdo no dispositivo, continue sem conectar o Gemini.</p>
+</dialog>
+<dialog id=modal><form method=dialog><button style="float:right">×</button></form><div id=content></div></dialog>
+<script src=storage.js></script><script src=pixels.js></script><script src=app.js></script><script src=account.js></script><script src=design.js></script></html>
